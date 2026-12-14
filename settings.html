@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your SKY AI GEN workspace and generation preferences.">
+    <title>Settings | SKY AI GEN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>SKY <strong>AI GEN</strong></span>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="text-to-video.html" class="nav-link">
+                <span class="nav-icon">✧</span>
+                <span>Text to Video</span>
+            </a>
+
+            <a href="image-to-video.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Image to Video</span>
+            </a>
+
+            <p class="nav-heading">LIBRARY</p>
+
+            <a href="creations.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>My Creations</span>
+            </a>
+
+            <p class="nav-heading">PREFERENCES</p>
+
+            <a href="settings.html" class="nav-link active">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar">S</div>
+                <div class="user-info">
+                    <strong>My Workspace</strong>
+                    <span>Free Studio</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">Preferences / Settings</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>Studio Ready</span>
+            </div>
+
+        </header>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <section class="settings-heading">
+
+            <div>
+                <p class="eyebrow">WORKSPACE PREFERENCES</p>
+
+                <h1>Studio <span class="blue-text">Settings</span></h1>
+
+                <p class="studio-description">
+                    Personalise your workspace and manage your
+                    video generation preferences.
+                </p>
+            </div>
+
+            <span class="settings-status">
+                <span class="status-dot"></span>
+                Settings
+            </span>
+
+        </section>
+
+
+        <section class="settings-layout">
+
+            <aside class="settings-navigation">
+
+                <a href="#profileSettings" class="settings-nav-link active">
+                    <span>◉</span> Profile
+                </a>
+
+                <a href="#appearanceSettings" class="settings-nav-link">
+                    <span>◐</span> Appearance
+                </a>
+
+                <a href="#generationSettings" class="settings-nav-link">
+                    <span>✧</span> Generation
+                </a>
+
+                <a href="#storageSettings" class="settings-nav-link">
+                    <span>▤</span> Storage
+                </a>
+
+                <a href="#accountSettings" class="settings-nav-link">
+                    <span>⚙</span> Account
+                </a>
+
+            </aside>
+
+            <div class="settings-content">
+
+                <section class="settings-card" id="profileSettings">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h2>Profile information</h2>
+                            <p>Manage your workspace identity.</p>
+                        </div>
+
+                        <span class="settings-card-icon">◉</span>
+                    </div>
+
+                    <div class="profile-avatar-section">
+
+                        <div class="large-avatar">S</div>
+
+                        <div>
+                            <strong>Workspace Profile</strong>
+                            <p>Your personal creative workspace.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-form-group">
+
+                        <label for="workspaceName">Workspace name</label>
+
+                        <input type="text" id="workspaceName"
+                            class="studio-input"
+                            value="My Workspace"
+                            maxlength="40">
+
+                    </div>
+
+                    <div class="settings-form-group">
+
+                        <label for="workspaceEmail">Email address</label>
+
+                        <input type="email" id="workspaceEmail"
+                            class="studio-input"
+                            placeholder="Enter your email address">
+
+                        <span class="settings-help">
+                            This is a local preference for now; no account
+                            authentication is connected yet.
+                        </span>
+
+                    </div>
+
+                    <button class="settings-save-button" id="saveProfile">
+                        Save Profile
+                    </button>
+
+                </section>
+
+                <section class="settings-card" id="appearanceSettings">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h2>Appearance</h2>
+                            <p>Choose how your workspace looks.</p>
+                        </div>
+
+                        <span class="settings-card-icon">◐</span>
+                    </div>
+
+                    <div class="theme-options">
+
+                        <label class="theme-option selected">
+                            <input type="radio" name="theme"
+                                value="dark" checked>
+
+                            <div class="theme-preview dark-theme-preview">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+
+                            <strong>Dark mode</strong>
+                            <span>Midnight Pro</span>
+                        </label>
+
+                        <label class="theme-option">
+                            <input type="radio" name="theme"
+                                value="light">
+
+                            <div class="theme-preview light-theme-preview">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+
+                            <strong>Light mode</strong>
+                            <span>Clean and bright</span>
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <section class="settings-card" id="generationSettings">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h2>Generation preferences</h2>
+                            <p>Set your preferred video generation defaults.</p>
+                        </div>
+
+                        <span class="settings-card-icon">✧</span>
+                    </div>
+
+                    <div class="settings-form-group">
+
+                        <label for="defaultQuality">Default video quality</label>
+
+                        <select id="defaultQuality" class="studio-select">
+                            <option value="720p">720p HD</option>
+                            <option value="1080p">1080p Full HD</option>
+                        </select>
+
+                    </div>
+
+                    <div class="settings-form-group">
+
+                        <label for="defaultDuration">Default video duration</label>
+
+                        <select id="defaultDuration" class="studio-select">
+                            <option value="5">5 seconds</option>
+                            <option value="10">10 seconds</option>
+                            <option value="15">15 seconds</option>
+                            <option value="30">30 seconds</option>
+                        </select>
+
+                    </div>
+
+                    <div class="settings-form-group">
+
+                        <label for="defaultRatio">Default aspect ratio</label>
+
+                        <select id="defaultRatio" class="studio-select">
+                            <option value="16:9">16:9 Landscape</option>
+                            <option value="9:16">9:16 Portrait</option>
+                            <option value="1:1">1:1 Square</option>
+                        </select>
+
+                    </div>
+
+                    <button class="settings-save-button" id="saveGeneration">
+                        Save Preferences
+                    </button>
+
+                </section>
+
+                <section class="settings-card" id="storageSettings">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h2>Storage information</h2>
+                            <p>Information about locally saved browser data.</p>
+                        </div>
+
+                        <span class="settings-card-icon">▤</span>
+                    </div>
+
+                    <div class="storage-information">
+
+                        <div>
+                            <span>Saved video records</span>
+                            <strong id="storageVideoCount">0 videos</strong>
+                        </div>
+
+                        <div>
+                            <span>Storage system</span>
+                            <strong>Browser storage</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="settings-help">
+                        Your current library is stored in this browser.
+                        Cloud storage has not been connected.
+                    </p>
+
+                </section>
+
+                <section class="settings-card danger-settings"
+                    id="accountSettings">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h2>Account controls</h2>
+                            <p>Manage your local workspace preferences.</p>
+                        </div>
+
+                        <span class="settings-card-icon">⚙</span>
+                    </div>
+
+                    <div class="reset-information">
+                        <div>
+                            <strong>Reset preferences</strong>
+                            <p>
+                                Restore the default theme and generation
+                                preferences.
+                            </p>
+                        </div>
+
+                        <button class="reset-button" id="resetSettings">
+                            Reset Settings
+                        </button>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 SKY AI GEN. Imagine. Create. Inspire.</p>
+            <span>Built for creators.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

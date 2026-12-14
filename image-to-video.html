@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transform images into AI videos with SKY AI GEN.">
+    <title>Image to Video | SKY AI GEN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>SKY <strong>AI GEN</strong></span>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="text-to-video.html" class="nav-link">
+                <span class="nav-icon">✧</span>
+                <span>Text to Video</span>
+            </a>
+
+            <a href="image-to-video.html" class="nav-link active">
+                <span class="nav-icon">▧</span>
+                <span>Image to Video</span>
+            </a>
+
+            <p class="nav-heading">LIBRARY</p>
+
+            <a href="creations.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>My Creations</span>
+            </a>
+
+            <p class="nav-heading">PREFERENCES</p>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar">S</div>
+                <div class="user-info">
+                    <strong>My Workspace</strong>
+                    <span>Free Studio</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">Workspace / Image to Video</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>Studio Ready</span>
+            </div>
+
+        </header>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <section class="studio-heading">
+
+            <div>
+                <p class="eyebrow">AI VIDEO GENERATOR</p>
+
+                <h1>Image to <span class="blue-text">Video</span></h1>
+
+                <p class="studio-description">
+                    Bring your images to life. Upload a picture,
+                    describe the movement, and prepare it for AI animation.
+                </p>
+            </div>
+
+            <div class="studio-badge">
+                <span class="status-dot"></span>
+                Image Studio
+            </div>
+
+        </section>
+
+        <section class="image-generator-layout">
+
+            <div class="generator-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Upload your image</h2>
+                        <p>Choose an image to animate.</p>
+                    </div>
+
+                    <span class="panel-number">01</span>
+                </div>
+
+                <div class="image-upload-area" id="imageUploadArea">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/png, image/jpeg, image/webp"
+                        hidden
+                    >
+
+                    <div id="uploadPlaceholder">
+
+                        <div class="upload-icon">↑</div>
+
+                        <h3>Drop your image here</h3>
+
+                        <p>or click below to browse your files</p>
+
+                        <button type="button" class="browse-button"
+                            id="browseImage">
+                            Browse Images
+                        </button>
+
+                        <span class="upload-note">
+                            PNG, JPG or WEBP · Maximum 10MB
+                        </span>
+
+                    </div>
+
+                    <div id="imagePreviewContainer" hidden>
+
+                        <img id="uploadedImage" alt="Uploaded image preview">
+
+                        <button type="button" id="removeImage"
+                            class="remove-image">
+                            Remove image
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group image-motion-group">
+
+                    <div class="field-heading">
+                        <label for="motionPrompt">Motion prompt</label>
+                        <span>Describe the movement</span>
+                    </div>
+
+                    <textarea
+                        id="motionPrompt"
+                        class="prompt-input"
+                        maxlength="1500"
+                        placeholder="Describe how you want your image to move...
+
+Example: Make the clouds move slowly, the camera gently zooms in, and the trees sway in the wind."
+                    ></textarea>
+
+                    <div class="prompt-footer">
+                        <span>Explain the movement you imagine.</span>
+                        <span id="motionCount">0 / 1500</span>
+                    </div>
+
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+                        <label for="imageDuration">Duration</label>
+
+                        <select id="imageDuration" class="studio-select">
+                            <option value="5">5 seconds</option>
+                            <option value="10">10 seconds</option>
+                            <option value="15">15 seconds</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageQuality">Quality</label>
+
+                        <select id="imageQuality" class="studio-select">
+                            <option value="720p">720p HD</option>
+                            <option value="1080p">1080p Full HD</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="button" class="generate-button"
+                    id="generateImageVideo">
+
+                    <span>✧</span>
+                    Generate Video
+                    <span class="generate-arrow">→</span>
+
+                </button>
+
+                <p class="generation-note">
+                    Your image and motion settings will be prepared.
+                    The AI generation engine will be connected separately.
+                </p>
+
+            </div>
+
+            <div class="preview-panel">
+
+                <div class="preview-header">
+
+                    <div>
+                        <h2>Image Preview</h2>
+                        <p>Your uploaded image will appear here.</p>
+                    </div>
+
+                    <span class="preview-status">EMPTY</span>
+
+                </div>
+
+                <div class="image-result-preview">
+
+                    <div id="emptyImagePreview">
+
+                        <div class="preview-icon">▧</div>
+
+                        <h3>No image selected</h3>
+
+                        <p>Upload an image to see your preview.</p>
+
+                    </div>
+
+                    <img id="resultImage" alt="Selected image preview" hidden>
+
+                </div>
+
+                <div class="preview-information">
+
+                    <div>
+                        <span>IMAGE</span>
+                        <strong id="imageFileName">Not selected</strong>
+                    </div>
+
+                    <div>
+                        <span>DURATION</span>
+                        <strong id="imagePreviewDuration">5 seconds</strong>
+                    </div>
+
+                    <div>
+                        <span>QUALITY</span>
+                        <strong id="imagePreviewQuality">720p HD</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="prompt-ideas">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CREATE BETTER VIDEOS</p>
+                    <h2>Motion inspiration</h2>
+                </div>
+            </div>
+
+            <div class="ideas-grid">
+
+                <button class="idea-card image-idea" type="button"
+                    data-prompt="Slow cinematic camera zoom towards the subject, with smooth natural movement and realistic lighting.">
+                    <span class="idea-icon">🎥</span>
+                    <strong>Cinematic Zoom</strong>
+                    <span>Create a smooth camera movement</span>
+                </button>
+
+                <button class="idea-card image-idea" type="button"
+                    data-prompt="Gentle wind moves the surrounding objects and creates natural environmental motion. Keep the main subject consistent.">
+                    <span class="idea-icon">🍃</span>
+                    <strong>Natural Movement</strong>
+                    <span>Add realistic environmental motion</span>
+                </button>
+
+                <button class="idea-card image-idea" type="button"
+                    data-prompt="A smooth cinematic camera pan across the scene, revealing more details with gentle movement.">
+                    <span class="idea-icon">🌄</span>
+                    <strong>Camera Pan</strong>
+                    <span>Give your scene a cinematic feel</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 SKY AI GEN. Imagine. Create. Inspire.</p>
+            <span>Built for creators.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
